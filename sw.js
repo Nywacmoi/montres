@@ -1,6 +1,6 @@
 // Garde l'app (pas vos données) en cache pour qu'elle s'ouvre vite, même sans réseau.
 // Vos montres et photos sont dans le stockage de l'app (IndexedDB), jamais dans ce cache.
-const VERSION = 'montres-v7';
+const VERSION = 'montres-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
