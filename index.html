@@ -39,27 +39,30 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0;font-weight:700;l
 .btn:disabled{opacity:.5;cursor:default}
 .btn svg{width:18px;height:18px}
 .sub{color:var(--mut);margin:2px 0 20px;font-size:14px}
-.pills{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;scrollbar-width:none}
-.pill{flex:none;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
-.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pills{position:relative;display:flex;padding:4px;margin-bottom:22px;max-width:560px;border-radius:999px;background:var(--card2);border:1px solid var(--line);isolation:isolate}
+.pill{flex:1 1 auto;min-height:42px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--mut);font:600 15px Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:color .3s}
+.pill[aria-pressed=true]{color:var(--ink)}
+.seg{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;z-index:-1;pointer-events:none;opacity:0;background:linear-gradient(180deg,var(--blob),color-mix(in srgb,var(--blob) 45%,transparent));box-shadow:inset 0 1px 0 var(--glhi),var(--blobs)}
+.pills.ready .seg{opacity:1;transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:28px;padding:28px 30px;margin-bottom:18px;min-height:190px;overflow:hidden}
 .lab{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:19px;font-weight:500}.lab svg{width:22px;height:22px;flex:none}
-.big{font-size:clamp(38px,6vw,56px);font-weight:800;letter-spacing:-.03em;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(40px,11vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.045em;margin-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .delta{font-size:14px;color:var(--mut);margin-top:4px}.delta b{font-weight:600}.up{color:var(--green)}.down{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .fig{position:relative;height:150px;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:14px 14px;border-radius:14px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .glow{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--curve) 55%,transparent))}
 @media (prefers-reduced-motion:no-preference){.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:d 1s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:-4px 0 26px}
-.mini div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.mini span{display:block;color:var(--mut);font-size:13px}.mini b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-4px calc(-1*max(16px,3vw)) 26px;padding:2px max(16px,3vw);scroll-padding-inline:max(16px,3vw)}
+.mini::-webkit-scrollbar{display:none}
+.mini div{flex:1 0 auto;min-width:140px;scroll-snap-align:start;background:var(--card2);border-radius:20px;padding:14px 18px}
+.mini span{display:block;color:var(--mut);font-size:13px}.mini b{font-size:21px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 h2{font-size:20px;margin:30px 0 12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:13px}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}
 .empty{color:var(--mut);padding:28px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;display:grid;gap:12px;justify-items:center}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .vente{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .ph{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 50% 40%,#3a3c42,#141518 75%);overflow:hidden}
 .ph>svg,.top-l .th>svg{filter:grayscale(1)}
@@ -67,7 +70,18 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) .ph{background:radial-gradient(circle at 50% 40%,#fff,#dfe0e4 75%)}}
 .ph img,.ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;left:10px;top:10px;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff}
-.vi{padding:14px 16px 16px;display:grid;gap:4px;flex:1}.vi b{font-size:16px}.vi>span{color:var(--mut);font-size:13px}
+.vi{padding:10px 12px 12px;display:grid;gap:8px;flex:1;align-content:start}.vi>span{color:var(--mut);font-size:13px}
+.vente .ph{aspect-ratio:1}
+.ov{position:absolute;left:0;right:0;bottom:0;display:grid;gap:2px;padding:44px 12px 11px;text-align:left;color:#fff;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45) 40%,rgba(0,0,0,.82))}
+.ov b{font:600 14px/1.25 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ov em{font-style:normal;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ov em small{font-size:12px;font-weight:500;letter-spacing:0;opacity:.75;margin-left:4px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut)}.kv>div:last-child{text-align:right}
+.kv b{display:block;color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.kv b.up{color:var(--curve)}
+.vi .row{margin-top:2px;flex-wrap:nowrap}.vi .row .btn{flex:1;padding:0 8px}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .45s ease}
+#splash img{width:92px;height:92px;border-radius:22px;box-shadow:0 12px 44px rgba(0,0,0,.45)}
+#splash.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){#splash img{animation:spl 1.1s ease-in-out infinite alternate}@keyframes spl{from{transform:scale(.95)}to{transform:scale(1.03)}}}
 .px{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0}
 .px div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .px dt{font-size:12px;color:var(--mut)}.px dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -125,11 +139,12 @@ legend{padding:0 6px;color:var(--mut);font-size:13px}
 .tab[aria-selected=true]{opacity:1}
 @media (prefers-reduced-motion:reduce){.tabs.ready .blob{transition:none}}
 [hidden]{display:none!important}
-@media(max-width:600px){.card{grid-template-columns:1fr;padding:22px;border-radius:22px}.fig{height:110px}.tab{padding:0 15px;font-size:15px}.g2{grid-template-columns:1fr}.phpick{grid-template-columns:96px minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+@media(max-width:600px){.pill{font-size:14px}.kv b{font-size:14px;letter-spacing:-.01em}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{grid-template-columns:1fr;padding:22px;border-radius:22px}.fig{height:110px}.tab{padding:0 15px;font-size:15px}.g2{grid-template-columns:1fr}.phpick{grid-template-columns:96px minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body class="boot">
+<div id="splash" aria-hidden="true"><img src="apple-touch-icon.png" alt=""></div>
 <div class="wrap">
   <div class="top"><h1>Ventes de montres</h1>
     <div class="acts"><button class="btn pri" id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Montre</button>
@@ -137,11 +152,11 @@ legend{padding:0 6px;color:var(--mut);font-size:13px}
   </div>
   <p class="sub" id="etat">Chargement…</p>
 
-  <div class="pills" id="pills" role="group" aria-label="Période">
+  <div class="pills" id="pills" role="group" aria-label="Période"><span class="seg" id="seg" aria-hidden="true"></span>
     <button class="pill" data-p="0" aria-pressed="true">Aujourd'hui</button>
     <button class="pill" data-p="1" aria-pressed="false">Hier</button>
-    <button class="pill" data-p="7" aria-pressed="false">7 derniers jours</button>
-    <button class="pill" data-p="30" aria-pressed="false">30 derniers jours</button>
+    <button class="pill" data-p="7" aria-pressed="false" aria-label="7 derniers jours">7 jours</button>
+    <button class="pill" data-p="30" aria-pressed="false" aria-label="30 derniers jours">30 jours</button>
   </div>
 
   <section id="v-accueil">
@@ -278,23 +293,35 @@ function delta(cur,prev,fmt){if(prev===null||cur===null)return'';if(!prev)return
 const emptyBox=(t,kind,lab)=>`<div class="empty"><span>${t}</span>${kind?`<button class="btn pri sm" data-new="${kind}">${lab}</button>`:''}</div>`;
 
 const figs=[];
+// Chiffres qui défilent jusqu'à leur nouvelle valeur
+const lastNums={},NFMT={ca:eur,marge:eur,nb:n=>String(Math.round(n)),roas:n=>n.toFixed(2).replace('.',',')};
+function animNums(vals){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelectorAll('#cards .big[data-k]').forEach(el=>{const k=el.dataset.k,to=vals[k];if(to===null||to===undefined||!isFinite(to))return;
+  const from=lastNums[k]??0;lastNums[k]=to;if(from===to)return;const t0=performance.now(),D=700;el.textContent=NFMT[k](from);
+  const step=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=NFMT[k](p<1?from+(to-from)*e:to);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+// Bouton de période qui glisse
+function placeSeg(){const box=$('pills'),seg=$('seg'),b=box.querySelector('.pill[aria-pressed=true]');if(!b||!b.offsetWidth)return;
+ seg.style.width=b.offsetWidth+'px';seg.style.transform=`translateX(${b.offsetLeft}px)`;
+ if(!box.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('ready')))}
+new ResizeObserver(()=>{$('pills').classList.remove('ready');placeSeg()}).observe($('pills'));
 function render(){
  document.querySelectorAll('.pill[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===per));
  $('pills').hidden=vue==='stock';
+ placeSeg();
  const V=ventesDe(),r=range(per),pr=prevRange(per),list=inR(V,r),s=stats(list,r),ps=stats(inR(V,pr),pr);
  const C=[['ca','Chiffre d\'affaires',eur(s.ca),delta(s.ca,ps.ca,eur),v=>v.prix+v.livraison],
   ['nb','Montres vendues',String(s.nb),delta(s.nb,ps.nb,String),()=>1],
   ['roas','ROAS total',s.roas===null?'—':s.roas.toFixed(2).replace('.',','),s.roas===null?'<div class="delta">Pas de vente ou pas de dépense pub</div>':`<div class="delta">${eur(s.pub)} dépensés en pub</div>`,null],
   ['marge','Marge estimée',eur(s.mg),delta(s.mg,ps.mg,eur),marge]];
- $('cards').innerHTML=C.map(c=>`<article class="card"><div><div class="lab"><svg viewBox="0 0 24 24">${ICON[c[0]]}</svg>${c[1]}</div><div class="big">${esc(c[2])}</div>${c[3]}</div><div class="fig" id="f-${c[0]}"></div></article>`).join('');
+ $('cards').innerHTML=C.map(c=>`<article class="card"><div><div class="lab"><svg viewBox="0 0 24 24">${ICON[c[0]]}</svg>${c[1]}</div><div class="big" data-k="${c[0]}">${esc(c[2])}</div>${c[3]}</div><div class="fig" id="f-${c[0]}"></div></article>`).join('');
  figs.length=0;C.forEach(c=>{if(c[4]&&list.length)figs.push([$('f-'+c[0]),steps(list,r,c[4])])});figs.forEach(([el,p])=>chart(el,p));
+ animNums({ca:s.ca,nb:s.nb,roas:s.roas,marge:s.mg});
  const st=montres.filter(m=>m.statut!=='vendue');
  $('mini').innerHTML=`<div><span>Total achat</span><b>${eur(list.reduce((a,v)=>a+v.cout,0))}</b></div><div><span>Panier moyen</span><b>${eur(s.nb?s.ca/s.nb:0)}</b></div><div><span>Marge par montre</span><b>${eur(s.nb?s.mg/s.nb:0)}</b></div><div><span>Taux de marge</span><b>${(s.ca?s.mg/s.ca*100:0).toFixed(1).replace('.',',')} %</b></div><div><span>En stock</span><b>${st.length} · ${eur(st.reduce((a,m)=>a+m.achat,0))}</b></div>`;
  $('ventes').innerHTML=list.length?`<div class="vgrid">${list.slice().reverse().map(v=>{const mg=marge(v);return`<article class="vente">
-  <button class="ph" data-edit="${esc(v.m.id)}" aria-label="Modifier ${esc(v.modele)}">${photoHtml(v.m)}</button>
-  <div class="vi"><b>${esc(v.modele)}</b><span>${esc(fmtD(v.date))} · ${esc(v.acheteur)}</span>
-  <dl class="px"><div><dt>Prix d'achat</dt><dd>${eur(v.cout)}</dd></div><div><dt>Prix de vente</dt><dd>${eur(v.prix)}</dd></div><div><dt>Marge</dt><dd class="${mg>=0?'up':'down'}">${eur(mg)}</dd></div></dl>
-  <small>Livraison facturée ${eur(v.livraison)} · envoi ${eur(v.envoi)} · cotisations ${eur(cotis(v))}</small></div></article>`}).join('')}</div>`
+  <button class="ph" data-edit="${esc(v.m.id)}" aria-label="Modifier ${esc(v.modele)}">${photoHtml(v.m)}<span class="ov"><b>${esc(v.modele)}</b><em>${eur(v.prix)}</em></span></button>
+  <div class="vi"><span>${esc(fmtD(v.date))} · ${esc(v.acheteur)}</span>
+  <div class="kv" title="Livraison facturée ${eur(v.livraison)} · envoi ${eur(v.envoi)} · cotisations ${eur(cotis(v))}"><div>Achat<b>${eur(v.cout)}</b></div><div>Marge<b class="${mg>=0?'up':'down'}">${eur(mg)}</b></div></div></div></article>`}).join('')}</div>`
   :emptyBox(V.length?'Aucune vente sur cette période.':'Aucune vente enregistrée pour l\'instant.','vente','+ Enregistrer une vente');
  // Meilleurs modèles (sur la période)
  const st0=montres.filter(m=>m.statut!=='vendue');const mods={};
@@ -309,9 +336,9 @@ function render(){
  const vs=V.filter(v=>parseD(v.m.dateAchat)).map(v=>Math.max(0,(v.date-parseD(v.m.dateAchat))/864e5));
  $('smini').innerHTML=`<div><span>Montres en stock</span><b>${st.length}</b></div><div><span>Argent immobilisé</span><b>${eur(st.reduce((a,m)=>a+m.achat,0))}</b></div><div><span>Marge si tout se vend</span><b>${mp.length?eur(mp.reduce((a,b)=>a+b,0)):'—'}</b></div><div><span>Délai de vente moyen</span><b>${vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length)+' j':'—'}</b></div>`;
  $('stock').innerHTML=sorted.length?`<div class="vgrid">${sorted.map(m=>{const j=joursStock(m),p=margePrevue(m);return`<article class="vente">
-  <button class="ph" data-edit="${esc(m.id)}" aria-label="Modifier ${esc(m.modele)}">${photoHtml(m,j!==null&&j>=60?`Dort depuis ${j} j`:'')}</button>
-  <div class="vi"><b>${esc(m.modele)}</b><span>${parseD(m.dateAchat)?`Achetée le ${esc(fmtJ(parseD(m.dateAchat)))} · ${j} j en stock`:'Date d\'achat inconnue'}</span>
-  <dl class="px"><div><dt>Prix d'achat</dt><dd>${eur(m.achat)}</dd></div><div><dt>Prix visé</dt><dd>${m.prixVise?eur(m.prixVise):'—'}</dd></div><div><dt>Marge prévue</dt><dd class="${p===null||p>=0?'up':'down'}">${p===null?'—':eur(p)}</dd></div></dl>
+  <button class="ph" data-edit="${esc(m.id)}" aria-label="Modifier ${esc(m.modele)}">${photoHtml(m,j!==null&&j>=60?`Dort depuis ${j} j`:'')}<span class="ov"><b>${esc(m.modele)}</b><em>${m.prixVise?`${eur(m.prixVise)}<small>visé</small>`:eur(m.achat)}</em></span></button>
+  <div class="vi"><span>${parseD(m.dateAchat)?`${j} j en stock`:'Date d\'achat inconnue'}</span>
+  <div class="kv"><div>Achat<b>${eur(m.achat)}</b></div><div>Marge<b class="${p===null||p>=0?'up':'down'}">${p===null?'—':eur(p)}</b></div></div>
   <div class="row"><button class="btn pri sm" data-sell="${esc(m.id)}">Vendue</button><button class="btn sm" data-edit="${esc(m.id)}">Modifier</button></div></div></article>`}).join('')}</div>`
   :emptyBox('Aucune montre en stock.','stock','+ Ajouter une montre');
  // Acheteurs
@@ -451,6 +478,7 @@ $('imp-file').addEventListener('change',async()=>{const f=$('imp-file').files[0]
  try{if(!window.indexedDB)throw new Error('indisponible');idb=await ouvrirDB();await charger();try{await navigator.storage?.persist?.()}catch(e){}}
  catch(e){mode='off';$('add').disabled=true;etat('Stockage indisponible (navigation privée ?) : rien ne peut être enregistré ici.')}
  document.body.classList.remove('boot');
+ const sp=$('splash');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},Math.max(0,500-performance.now()));
 })();
 fillReg();render();
 }
