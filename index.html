@@ -289,7 +289,7 @@ function render(){
  $('cards').innerHTML=C.map(c=>`<article class="card"><div><div class="lab"><svg viewBox="0 0 24 24">${ICON[c[0]]}</svg>${c[1]}</div><div class="big">${esc(c[2])}</div>${c[3]}</div><div class="fig" id="f-${c[0]}"></div></article>`).join('');
  figs.length=0;C.forEach(c=>{if(c[4]&&list.length)figs.push([$('f-'+c[0]),steps(list,r,c[4])])});figs.forEach(([el,p])=>chart(el,p));
  const st=montres.filter(m=>m.statut!=='vendue');
- $('mini').innerHTML=`<div><span>Panier moyen</span><b>${eur(s.nb?s.ca/s.nb:0)}</b></div><div><span>Marge par montre</span><b>${eur(s.nb?s.mg/s.nb:0)}</b></div><div><span>Taux de marge</span><b>${(s.ca?s.mg/s.ca*100:0).toFixed(1).replace('.',',')} %</b></div><div><span>En stock</span><b>${st.length} · ${eur(st.reduce((a,m)=>a+m.achat,0))}</b></div>`;
+ $('mini').innerHTML=`<div><span>Total achat</span><b>${eur(list.reduce((a,v)=>a+v.cout,0))}</b></div><div><span>Panier moyen</span><b>${eur(s.nb?s.ca/s.nb:0)}</b></div><div><span>Marge par montre</span><b>${eur(s.nb?s.mg/s.nb:0)}</b></div><div><span>Taux de marge</span><b>${(s.ca?s.mg/s.ca*100:0).toFixed(1).replace('.',',')} %</b></div><div><span>En stock</span><b>${st.length} · ${eur(st.reduce((a,m)=>a+m.achat,0))}</b></div>`;
  $('ventes').innerHTML=list.length?`<div class="vgrid">${list.slice().reverse().map(v=>{const mg=marge(v);return`<article class="vente">
   <button class="ph" data-edit="${esc(v.m.id)}" aria-label="Modifier ${esc(v.modele)}">${photoHtml(v.m)}</button>
   <div class="vi"><b>${esc(v.modele)}</b><span>${esc(fmtD(v.date))} · ${esc(v.acheteur)}</span>
