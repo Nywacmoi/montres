@@ -105,7 +105,9 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 label{font-size:13px;color:var(--mut);display:grid;gap:6px}
 input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);width:100%}
 .note{color:var(--mut);font-size:13px;margin-top:10px}
-dialog{border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);padding:0;width:min(580px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
+dialog{border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);padding:0;width:min(580px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* Bloque la page derrière la fiche ouverte (iPhone) */
+html.lock{overflow:hidden}body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .dlg{padding:22px;display:grid;gap:14px}
 .dlg h3{margin:0;font-size:22px}
@@ -361,6 +363,10 @@ let regT;RK.forEach(k=>$('r-'+k).addEventListener('input',()=>{reg={...reg,[k]:n
 
 // Formulaire
 const dlg=$('dlg');let editId=null,file=null,fileUrl=null,delArm=false,saving=false;
+let lockY=0;
+function lockScroll(){lockY=scrollY;document.documentElement.classList.add('lock');document.body.classList.add('lock');document.body.style.top=-lockY+'px'}
+function unlockScroll(){if(!document.body.classList.contains('lock'))return;document.documentElement.classList.remove('lock');document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,lockY)}
+dlg.addEventListener('close',unlockScroll);
 const F=id=>$('f-'+id);
 function majPrev(){const vendue=F('vendue').checked;F('vente').hidden=!vendue;
  const m={prix:num(vendue?F('prix').value:F('vise').value),livraison:num(vendue?F('liv').value:reg.liv),cout:num(F('achat').value),envoi:num(vendue?F('envoi').value:reg.envoi)};
@@ -376,7 +382,7 @@ function ouvrir(id,{vendre=false,vente=false}={}){
  const v=m&&m.vente;F('prix').value=v?v.prix||'':(m&&m.prixVise?m.prixVise:'');F('dvente').value=v&&v.date?v.date.slice(0,16):localDT(now());
  F('ach').value=v?v.acheteur:'';F('liv').value=String(v?v.livraison:num(reg.liv));F('envoi').value=String(v?v.envoi:num(reg.envoi));
  F('phnote').textContent=mode==='demo'?'Mode démo : la photo ne sera pas gardée.':'Prenez une photo ou choisissez-en une.';
- showPh(m);majPrev();dlg.showModal();(vendre?F('prix'):F('modele')).focus()}
+ showPh(m);majPrev();lockScroll();dlg.showModal();(vendre?F('prix'):F('modele')).focus({preventScroll:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-edit],[data-sell],[data-new]');if(!t)return;
  if(t.dataset.edit)ouvrir(t.dataset.edit);else if(t.dataset.sell)ouvrir(t.dataset.sell,{vendre:true});else ouvrir(null,{vente:t.dataset.new==='vente'})});
 $('add').addEventListener('click',()=>ouvrir(null,{vente:vue==='accueil'}));
