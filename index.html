@@ -75,7 +75,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ov{position:absolute;left:0;right:0;bottom:0;display:grid;gap:2px;padding:44px 12px 11px;text-align:left;color:#fff;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45) 40%,rgba(0,0,0,.82))}
 .ov b{font:600 14px/1.25 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ov em{font-style:normal;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ov em small{font-size:12px;font-weight:500;letter-spacing:0;opacity:.75;margin-left:4px}
-.kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut)}.kv>div:last-child{text-align:right}
+.kv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:12px;color:var(--mut)}.kv>div{flex:0 0 auto}.kv>div:last-child{text-align:right;margin-left:auto}
 .kv b{display:block;color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.kv b.up{color:var(--curve)}
 .vi .row{margin-top:2px;flex-wrap:nowrap}.vi .row .btn{flex:1;padding:0 8px}
 #splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .45s ease}
@@ -124,8 +124,12 @@ legend{padding:0 6px;color:var(--mut);font-size:13px}
 .prev b{font-size:22px;font-variant-numeric:tabular-nums}
 .foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .err{color:var(--ink);font-size:14px;min-height:1em}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s;width:max-content;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1}
+/* Bandeau derrière l'heure et la batterie de l'iPhone (texte toujours blanc) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#000;z-index:4;pointer-events:none}
+input[type=date],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
 /* Barre liquid glass */
 :root{--gl:rgba(255,255,255,.08);--glb:rgba(255,255,255,.16);--glhi:rgba(255,255,255,.35);--gls:0 12px 34px rgba(0,0,0,.55);--blob:rgba(255,255,255,.2);--blobs:0 2px 12px rgba(0,0,0,.35)}
 :root[data-theme=light]{--gl:rgba(255,255,255,.5);--glb:rgba(255,255,255,.85);--glhi:rgba(255,255,255,.95);--gls:0 12px 34px rgba(0,0,0,.14);--blob:rgba(255,255,255,.92);--blobs:0 2px 10px rgba(0,0,0,.12)}
@@ -141,7 +145,7 @@ legend{padding:0 6px;color:var(--mut);font-size:13px}
 .tab[aria-selected=true]{opacity:1}
 @media (prefers-reduced-motion:reduce){.tabs.ready .blob{transition:none}}
 [hidden]{display:none!important}
-@media(max-width:600px){.pill{font-size:14px}.kv b{font-size:14px;letter-spacing:-.01em}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{grid-template-columns:1fr;padding:22px;border-radius:22px}.fig{height:110px}.tab{padding:0 15px;font-size:15px}.g2{grid-template-columns:1fr}.phpick{grid-template-columns:96px minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+@media(max-width:600px){.pill{font-size:14px}.foot{flex-wrap:nowrap}.foot .btn{padding:0 13px}.kv b{font-size:14px;letter-spacing:-.01em}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{grid-template-columns:1fr;padding:22px;border-radius:22px}.fig{height:110px}.tab{padding:0 15px;font-size:15px}.g2{grid-template-columns:1fr}.phpick{grid-template-columns:96px minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -157,8 +161,9 @@ legend{padding:0 6px;color:var(--mut);font-size:13px}
   <div class="pills" id="pills" role="group" aria-label="Période"><span class="seg" id="seg" aria-hidden="true"></span>
     <button class="pill" data-p="0" aria-pressed="true">Aujourd'hui</button>
     <button class="pill" data-p="1" aria-pressed="false">Hier</button>
-    <button class="pill" data-p="7" aria-pressed="false" aria-label="7 derniers jours">7 jours</button>
-    <button class="pill" data-p="30" aria-pressed="false" aria-label="30 derniers jours">30 jours</button>
+    <button class="pill" data-p="7" aria-pressed="false" aria-label="7 derniers jours">7 j</button>
+    <button class="pill" data-p="30" aria-pressed="false" aria-label="30 derniers jours">30 j</button>
+    <button class="pill" data-p="999" aria-pressed="false" aria-label="Toutes les ventes">Tout</button>
   </div>
 
   <section id="v-accueil">
@@ -267,7 +272,7 @@ const photoHtml=(m,tag)=>{const s=photoSrc(m);return (s?`<img src="${esc(s)}" al
 // État
 let montres=[],reg={taux:12.3,pub:15,liv:6.9,envoi:5.2},mode='load';
 let per=0,vue='accueil';
-try{per=+(localStorage.getItem('per')??0)||0;const v=localStorage.getItem('vue');if(['accueil','stock','acheteurs'].includes(v))vue=v}catch(e){}
+try{per=+(localStorage.getItem('per')??0)||0;if(![0,1,7,30,999].includes(per))per=0;const v=localStorage.getItem('vue');if(['accueil','stock','acheteurs'].includes(v))vue=v}catch(e){}
 const now=()=>new Date();
 
 const cotis=v=>Math.round(Math.round((v.prix+v.livraison)*100)*Math.max(0,num(reg.taux))/100)/100;
@@ -279,17 +284,17 @@ const margePrevue=m=>m.prixVise?marge({prix:m.prixVise,livraison:num(reg.liv),co
 const joursStock=m=>{const d=parseD(m.dateAchat);return d?Math.max(0,Math.floor((now()-d)/864e5)):null};
 
 // Périodes et courbes
-function range(p){const n=now(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(p===0)return[s,n];if(p===1){const a=new Date(s);a.setDate(a.getDate()-1);return[a,s]}const a=new Date(s);a.setDate(a.getDate()-(p-1));return[a,n]}
-function prevRange(p){const[a]=range(p);const len=p<=1?864e5:p*864e5;return[new Date(a-len),a]}
+function range(p){const n=now(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(p===999){const t=ventesDe().map(v=>+v.date),a=new Date(Math.min(+s,...t));a.setHours(0,0,0,0);return[a,new Date(Math.max(+n,...t)+1)]}if(p===0)return[s,n];if(p===1){const a=new Date(s);a.setDate(a.getDate()-1);return[a,s]}const a=new Date(s);a.setDate(a.getDate()-(p-1));return[a,n]}
+function prevRange(p){if(p===999)return null;const[a]=range(p);const len=p<=1?864e5:p*864e5;return[new Date(a-len),a]}
 const inR=(V,r)=>V.filter(v=>v.date>=r[0]&&v.date<r[1]).sort((x,y)=>x.date-y.date);
-function stats(list,r){const days=Math.max(1,Math.round((r[1]-r[0])/864e5)||1);const ca=list.reduce((s,v)=>s+v.prix+v.livraison,0);const mg=list.reduce((s,v)=>s+marge(v),0);const pub=num(reg.pub)*days;return{ca,mg,nb:list.length,pub,roas:pub>0&&list.length?ca/pub:null}}
+function stats(list,r){const fin=new Date(r[1]-1);fin.setHours(0,0,0,0);const days=Math.max(1,Math.round((fin-r[0])/864e5)+1);const ca=list.reduce((s,v)=>s+v.prix+v.livraison,0);const mg=list.reduce((s,v)=>s+marge(v),0);const pub=num(reg.pub)*days;return{ca,mg,nb:list.length,pub,roas:pub>0&&list.length?ca/pub:null}}
 function steps(list,r,f){const pts=[[+r[0],0]];let c=0;for(const v of list){pts.push([+v.date,c]);c+=f(v);pts.push([+v.date,c])}pts.push([+r[1],c]);return pts}
 function chart(el,pts){const W=el.clientWidth,H=el.clientHeight;if(!W)return;const x0=pts[0][0],x1=pts.at(-1)[0]||x0+1,ymax=Math.max(...pts.map(p=>p[1]),1),ymin=Math.min(0,...pts.map(p=>p[1]));
  const X=t=>12+(t-x0)/(x1-x0||1)*(W-30),Y=y=>H-14-(y-ymin)/(ymax-ymin||1)*(H-34);
- let d='';pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);if(!i)d=`M${x},${y}`;else{const px=X(pts[i-1][0]),py=Y(pts[i-1][1]);d+=py===y?` L${x},${y}`:` C${px+8},${py} ${x-8},${y} ${x},${y}`}});
+ let d='';pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);if(!i)d=`M${x},${y}`;else{d+=` L${x},${y}`}});
  const lx=X(pts.at(-1)[0]),ly=Y(pts.at(-1)[1]),len=W*2+H*4;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g${el.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--curve)" stop-opacity=".22"/><stop offset="1" stop-color="var(--curve)" stop-opacity="0"/></linearGradient></defs>
- <path d="${d} L${lx},${H} L${X(x0)},${H}Z" fill="url(#g${el.id})"/><path class="glow draw" style="--len:${len}" d="${d}" fill="none" stroke="var(--curve)" stroke-width="3" stroke-linecap="round"/>
+ <path d="${d} L${lx},${H} L${X(x0)},${H}Z" fill="url(#g${el.id})"/><path class="glow draw" style="--len:${len}" d="${d}" fill="none" stroke="var(--curve)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
  <circle cx="${lx}" cy="${ly}" r="10" fill="var(--curve)" opacity=".18"/><circle cx="${lx}" cy="${ly}" r="5" fill="var(--curve)"/></svg>`}
 function delta(cur,prev,fmt){if(prev===null||cur===null)return'';if(!prev)return cur?'<div class="delta">Aucune vente sur la période précédente</div>':'';const p=(cur-prev)/Math.abs(prev)*100;return`<div class="delta"><b class="${p>=0?'up':'down'}">${p>=0?'+':''}${p.toFixed(0)} %</b> vs période précédente (${esc(fmt(prev))})</div>`}
 const emptyBox=(t,kind,lab)=>`<div class="empty"><span>${t}</span>${kind?`<button class="btn pri sm" data-new="${kind}">${lab}</button>`:''}</div>`;
@@ -310,13 +315,13 @@ function render(){
  document.querySelectorAll('.pill[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===per));
  $('pills').hidden=vue==='stock';
  placeSeg();
- const V=ventesDe(),r=range(per),pr=prevRange(per),list=inR(V,r),s=stats(list,r),ps=stats(inR(V,pr),pr);
+ const V=ventesDe(),r=range(per),pr=prevRange(per),list=inR(V,r),s=stats(list,r),ps=pr?stats(inR(V,pr),pr):{ca:null,nb:null,mg:null};
  const C=[['ca','Chiffre d\'affaires',eur(s.ca),delta(s.ca,ps.ca,eur),v=>v.prix+v.livraison],
   ['nb','Montres vendues',String(s.nb),delta(s.nb,ps.nb,String),()=>1],
   ['roas','ROAS total',s.roas===null?'—':s.roas.toFixed(2).replace('.',','),s.roas===null?'<div class="delta">Pas de vente ou pas de dépense pub</div>':`<div class="delta">${eur(s.pub)} dépensés en pub</div>`,null],
   ['marge','Marge estimée',eur(s.mg),delta(s.mg,ps.mg,eur),marge]];
- $('cards').innerHTML=C.map(c=>`<article class="card"><div><div class="lab"><svg viewBox="0 0 24 24">${ICON[c[0]]}</svg>${c[1]}</div><div class="big" data-k="${c[0]}">${esc(c[2])}</div>${c[3]}</div><div class="fig" id="f-${c[0]}"></div></article>`).join('');
- figs.length=0;C.forEach(c=>{if(c[4]&&list.length)figs.push([$('f-'+c[0]),steps(list,r,c[4])])});figs.forEach(([el,p])=>chart(el,p));
+ $('cards').innerHTML=C.map(c=>`<article class="card"><div><div class="lab"><svg viewBox="0 0 24 24">${ICON[c[0]]}</svg>${c[1]}</div><div class="big" data-k="${c[0]}">${esc(c[2])}</div>${c[3]}</div><div class="fig" id="fig-${c[0]}"></div></article>`).join('');
+ figs.length=0;C.forEach(c=>{if(c[4]&&list.length)figs.push([$('fig-'+c[0]),steps(list,r,c[4])])});figs.forEach(([el,p])=>chart(el,p));
  animNums({ca:s.ca,nb:s.nb,roas:s.roas,marge:s.mg});
  const st=montres.filter(m=>m.statut!=='vendue');
  $('mini').innerHTML=`<div><span>Total achat</span><b>${eur(list.reduce((a,v)=>a+v.cout,0))}</b></div><div><span>Panier moyen</span><b>${eur(s.nb?s.ca/s.nb:0)}</b></div><div><span>Marge par montre</span><b>${eur(s.nb?s.mg/s.nb:0)}</b></div><div><span>Taux de marge</span><b>${(s.ca?s.mg/s.ca*100:0).toFixed(1).replace('.',',')} %</b></div><div><span>En stock</span><b>${st.length} · ${eur(st.reduce((a,m)=>a+m.achat,0))}</b></div>`;
@@ -326,7 +331,7 @@ function render(){
   <div class="kv" title="Livraison facturée ${eur(v.livraison)} · envoi ${eur(v.envoi)} · cotisations ${eur(cotis(v))}"><div>Achat<b>${eur(v.cout)}</b></div><div>Marge<b class="${mg>=0?'up':'down'}">${eur(mg)}</b></div></div></div></article>`}).join('')}</div>`
   :emptyBox(V.length?'Aucune vente sur cette période.':'Aucune vente enregistrée pour l\'instant.','vente','+ Enregistrer une vente');
  // Meilleurs modèles (sur la période)
- const st0=montres.filter(m=>m.statut!=='vendue');const mods={};
+ const st0=montres.filter(m=>m.statut!=='vendue');const mods=Object.create(null);
  list.forEach(v=>{const k=v.modele.trim().toLowerCase();const a=mods[k]||(mods[k]={nom:v.modele,m:v.m,n:0,ca:0,mg:0,del:[]});a.n++;a.ca+=v.prix+v.livraison;a.mg+=marge(v);if(!photoSrc(a.m)&&photoSrc(v.m))a.m=v.m;const da=parseD(v.m.dateAchat);if(da)a.del.push(Math.max(0,(v.date-da)/864e5))});
  const topL=Object.values(mods).sort((a,b)=>b.mg-a.mg||b.n-a.n),maxMg=Math.max(...topL.map(a=>a.mg),1);
  $('top').innerHTML=topL.length?`<ol class="top-l">${topL.slice(0,8).map((a,i)=>{const enSt=st0.filter(m=>m.modele.trim().toLowerCase()===a.nom.trim().toLowerCase()).length,dl=a.del.length?Math.round(a.del.reduce((x,y)=>x+y,0)/a.del.length):null;
@@ -344,29 +349,33 @@ function render(){
   <div class="row"><button class="btn pri sm" data-sell="${esc(m.id)}">Vendue</button><button class="btn sm" data-edit="${esc(m.id)}">Modifier</button></div></div></article>`}).join('')}</div>`
   :emptyBox('Aucune montre en stock.','stock','+ Ajouter une montre');
  // Acheteurs
- const by={};list.forEach(v=>{const a=by[v.acheteur]||(by[v.acheteur]={n:0,ca:0,mg:0,last:v.date});a.n++;a.ca+=v.prix+v.livraison;a.mg+=marge(v);if(v.date>a.last)a.last=v.date});
+ const by=Object.create(null);list.forEach(v=>{const a=by[v.acheteur]||(by[v.acheteur]={n:0,ca:0,mg:0,last:v.date});a.n++;a.ca+=v.prix+v.livraison;a.mg+=marge(v);if(v.date>a.last)a.last=v.date});
  const rows=Object.entries(by).sort((a,b)=>b[1].ca-a[1].ca);
  $('acheteurs').innerHTML=rows.length?`<table class="stack"><thead><tr><th>Acheteur</th><th class="n">Montres</th><th class="n">Dépensé</th><th class="n">Marge</th><th>Dernier achat</th></tr></thead><tbody>${rows.map(([k,a])=>`<tr><td>${esc(k)}</td><td class="n">${a.n}</td><td class="n">${eur(a.ca)}</td><td class="n">${eur(a.mg)}</td><td>${esc(fmtD(a.last))}</td></tr>`).join('')}</tbody></table>`:emptyBox('Aucun acheteur sur cette période.');
  $('dl-mod').innerHTML=[...new Set(montres.map(m=>m.modele))].map(x=>`<option value="${esc(x)}">`).join('');
  $('dl-ach').innerHTML=[...new Set(V.map(v=>v.acheteur))].map(x=>`<option value="${esc(x)}">`).join('');
  ['accueil','stock','acheteurs'].forEach(k=>$('v-'+k).hidden=vue!==k);
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===vue));
- placeBlob();
+ placeBlob();rendu=Date.now();
+ if(mode==='local')etat(montres.length?'':'Ajoutez votre première montre avec le bouton « Montre ».');
 }
+let rendu=0;
+// Au retour dans l'app : recalcule « Aujourd'hui » si le temps a passé
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='local'&&!dlg.open&&(Date.now()-rendu>6e5||new Date(rendu).getDate()!==now().getDate()))render()});
 const roFig=new ResizeObserver(()=>{for(const[el,p] of figs){if(el._w!==el.clientWidth){el._w=el.clientWidth;chart(el,p)}}});roFig.observe(document.body);
 
 // Réglages
 const RK=['taux','pub','liv','envoi'];
 const fillReg=()=>RK.forEach(k=>{const i=$('r-'+k);if(document.activeElement!==i)i.value=String(num(reg[k]))});
-let regT;RK.forEach(k=>$('r-'+k).addEventListener('input',()=>{reg={...reg,[k]:num($('r-'+k).value)};render();clearTimeout(regT);
- if(mode==='local')regT=setTimeout(()=>put('kv',{...reg},'reglages').catch(()=>toast('Réglages non enregistrés.')),400)}));
+RK.forEach(k=>$('r-'+k).addEventListener('input',()=>{reg={...reg,[k]:num($('r-'+k).value)};render();
+ if(mode==='local')put('kv',{...reg},'reglages').catch(()=>toast('Réglages non enregistrés.'))}));
 
 // Formulaire
-const dlg=$('dlg');let editId=null,file=null,fileUrl=null,delArm=false,saving=false;
+const dlg=$('dlg');let editId=null,file=null,fileUrl=null,delArm=false,saving=false,phTok=0,phP=null;
 let lockY=0;
 function lockScroll(){lockY=scrollY;document.documentElement.classList.add('lock');document.body.classList.add('lock');document.body.style.top=-lockY+'px'}
 function unlockScroll(){if(!document.body.classList.contains('lock'))return;document.documentElement.classList.remove('lock');document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,lockY)}
-dlg.addEventListener('close',unlockScroll);
+dlg.addEventListener('close',unlockScroll);dlg.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
 const F=id=>$('f-'+id);
 function majPrev(){const vendue=F('vendue').checked;F('vente').hidden=!vendue;
  const m={prix:num(vendue?F('prix').value:F('vise').value),livraison:num(vendue?F('liv').value:reg.liv),cout:num(F('achat').value),envoi:num(vendue?F('envoi').value:reg.envoi)};
@@ -374,7 +383,7 @@ function majPrev(){const vendue=F('vendue').checked;F('vente').hidden=!vendue;
 function showPh(m){F('ph').innerHTML=fileUrl?`<img src="${esc(fileUrl)}" alt="">`:photoHtml(m||{modele:F('modele').value||''})}
 function ouvrir(id,{vendre=false,vente=false}={}){
  const m=id?montres.find(x=>x.id===id):null;if(id&&!m)return;
- editId=id;file=null;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=null;delArm=false;
+ editId=id;file=null;phTok++;phP=null;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=null;delArm=false;
  F('err').textContent='';F('del').hidden=!m;F('del').textContent='Supprimer';
  $('dlg-t').textContent=m?(vendre?'Marquer comme vendue':'Modifier la montre'):(vente?'Enregistrer une vente':'Ajouter au stock');
  F('modele').value=m?m.modele:'';F('achat').value=m?m.achat||'':'';F('dachat').value=m?m.dateAchat.slice(0,10):localDT(now()).slice(0,10);F('vise').value=m&&m.prixVise?m.prixVise:'';
@@ -382,7 +391,8 @@ function ouvrir(id,{vendre=false,vente=false}={}){
  const v=m&&m.vente;F('prix').value=v?v.prix||'':(m&&m.prixVise?m.prixVise:'');F('dvente').value=v&&v.date?v.date.slice(0,16):localDT(now());
  F('ach').value=v?v.acheteur:'';F('liv').value=String(v?v.livraison:num(reg.liv));F('envoi').value=String(v?v.envoi:num(reg.envoi));
  F('phnote').textContent=mode==='demo'?'Mode démo : la photo ne sera pas gardée.':'Prenez une photo ou choisissez-en une.';
- showPh(m);majPrev();lockScroll();dlg.showModal();(vendre?F('prix'):F('modele')).focus({preventScroll:true})}
+ showPh(m);majPrev();lockScroll();dlg.showModal();dlg.scrollTop=0;
+ if(vendre)dlg.scrollTop=F('prix').getBoundingClientRect().top-dlg.getBoundingClientRect().top-90;(vendre?F('prix'):F('modele')).focus({preventScroll:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-edit],[data-sell],[data-new]');if(!t)return;
  if(t.dataset.edit)ouvrir(t.dataset.edit);else if(t.dataset.sell)ouvrir(t.dataset.sell,{vendre:true});else ouvrir(null,{vente:t.dataset.new==='vente'})});
 $('add').addEventListener('click',()=>ouvrir(null,{vente:vue==='accueil'}));
@@ -390,33 +400,43 @@ $('add').addEventListener('click',()=>ouvrir(null,{vente:vue==='accueil'}));
 F('modele').addEventListener('input',()=>{if(!file&&!(editId&&photoSrc(montres.find(x=>x.id===editId)||{})))showPh(null)});
 F('cancel').addEventListener('click',()=>dlg.close());
 const pick=()=>{F('file').value='';F('file').click()};F('ph').addEventListener('click',pick);F('phbtn').addEventListener('click',pick);
-F('file').addEventListener('change',()=>{const f=F('file').files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
- im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-  c.toBlob(b=>{if(!b){F('err').textContent='Photo illisible.';return}file=b;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(b);showPh(null)},'image/jpeg',.85)};
- im.onerror=()=>{URL.revokeObjectURL(u);F('err').textContent='Ce fichier n\'est pas une image lisible.'};im.src=u});
+F('file').addEventListener('change',()=>{const f=F('file').files[0];if(!f)return;const tok=++phTok,u=URL.createObjectURL(f),im=new Image();F('err').textContent='';
+ phP=new Promise(fini=>{const rate=()=>{URL.revokeObjectURL(u);if(tok===phTok)F('err').textContent='Cette photo est illisible, choisissez-en une autre.';fini(false)};
+  im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   c.toBlob(b=>{if(!b)return rate();URL.revokeObjectURL(u);if(tok===phTok){file=b;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(b);showPh(null)}fini(true)},'image/jpeg',.85)};
+  im.onerror=rate;im.src=u})});
+const oublierPhoto=id=>{if(id&&photoUrls[id]){URL.revokeObjectURL(photoUrls[id]);delete photoUrls[id]}};
 F('del').addEventListener('click',async()=>{if(!delArm){delArm=true;F('del').textContent='Confirmer la suppression';return}
  const m=montres.find(x=>x.id===editId);if(!m)return;
  if(mode!=='local'){F('err').textContent='Stockage indisponible.';return}
- try{await del('montres',m.id);if(m.photo){await del('photos',m.photo).catch(()=>{});if(photoUrls[m.photo]){URL.revokeObjectURL(photoUrls[m.photo]);delete photoUrls[m.photo]}}}catch(e){F('err').textContent='Suppression impossible, réessayez.';return}
+ try{await tx(['montres','photos'],'readwrite',t=>{t.objectStore('montres').delete(m.id);if(m.photo)t.objectStore('photos').delete(m.photo)})}catch(e){F('err').textContent='Suppression impossible, réessayez.';return}
+ perime();oublierPhoto(m.photo);
  montres=montres.filter(x=>x!==m);render();
  dlg.close();toast('Montre supprimée.')});
 $('frm').addEventListener('submit',async e=>{e.preventDefault();if(saving)return;
  const modele=F('modele').value.trim();if(!modele){F('err').textContent='Indiquez le modèle.';F('modele').focus();return}
  const vendue=F('vendue').checked;if(vendue&&!num(F('prix').value)){F('err').textContent='Indiquez le prix de vente.';F('prix').focus();return}
  if(vendue&&!F('dvente').value){F('err').textContent='Indiquez la date de vente.';F('dvente').focus();return}
+ if(vendue&&parseD(F('dvente').value)>now()){F('err').textContent='La date de vente est dans le futur.';F('dvente').focus();return}
  const old=editId?montres.find(x=>x.id===editId):null;
  const doc={modele,photo:old?old.photo:null,achat:num(F('achat').value),dateAchat:F('dachat').value||'',prixVise:num(F('vise').value),statut:vendue?'vendue':'stock',
   vente:vendue?{date:F('dvente').value,prix:num(F('prix').value),acheteur:F('ach').value.trim(),livraison:num(F('liv').value),envoi:num(F('envoi').value)}:null};
- saving=true;F('save').disabled=true;F('save').textContent='Enregistrement…';F('err').textContent='';
+ saving=true;F('save').disabled=F('cancel').disabled=F('del').disabled=true;F('save').textContent='Enregistrement…';F('err').textContent='';
  try{
   if(mode!=='local')throw new Error('off');
-  if(file){const pid=nouvelId('p');await put('photos',file,pid);if(old&&old.photo){del('photos',old.photo).catch(()=>{});if(photoUrls[old.photo])URL.revokeObjectURL(photoUrls[old.photo]);delete photoUrls[old.photo]}doc.photo=pid;photoUrls[pid]=fileUrl;fileUrl=null}
-  const rec={...doc,id:editId||nouvelId('m'),created:old?old.created:Date.now()};await put('montres',rec);
-  const m=versMontre(rec);montres=old?montres.map(x=>x===old?m:x):[...montres,m];render();
+  if(phP&&!await phP&&!file){F('err').textContent='Cette photo est illisible, choisissez-en une autre.';phP=null;return}
+  const pid=file?nouvelId('p'):null,ancienne=old&&old.photo;if(pid)doc.photo=pid;
+  const rec={...doc,id:editId||nouvelId('m'),created:old?old.created:Date.now()};
+  // Fiche et photo partent ensemble : tout est enregistré, ou rien
+  await tx(['montres','photos'],'readwrite',t=>{if(pid){t.objectStore('photos').put(file,pid);if(ancienne)t.objectStore('photos').delete(ancienne)}t.objectStore('montres').put(rec)});
+  perime();if(pid){oublierPhoto(ancienne);photoUrls[pid]=fileUrl;fileUrl=null;file=null}
+  const m=versMontre(rec);montres=old?montres.map(x=>x===old?m:x):[...montres,m];
+  if(vendue){const d=parseD(m.vente.date),r=range(per);if(!(d>=r[0]&&d<r[1]))per=[0,7,30].find(p=>d>=range(p)[0])??999;try{localStorage.setItem('per',per)}catch(e){}}
+  if(vendue&&vue==='stock'){vue='accueil';lockY=0;try{localStorage.setItem('vue',vue)}catch(e){}}
+  render();
   dlg.close();toast(vendue?(old&&old.statut!=='vendue'?'Vente enregistrée, montre sortie du stock.':'Vente enregistrée.'):'Montre enregistrée en stock.');
-  if(vendue&&vue==='stock'){vue='accueil';render()}
  }catch(err){F('err').textContent=mode!=='local'?'Stockage indisponible : rien n\'a été enregistré.':'Enregistrement impossible, réessayez.'}
- finally{saving=false;F('save').disabled=false;F('save').textContent='Enregistrer'}});
+ finally{saving=false;F('save').disabled=F('cancel').disabled=F('del').disabled=false;F('save').textContent='Enregistrer'}});
 
 // Thème
 const SUN='M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',MOON='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z';
@@ -436,52 +456,64 @@ document.querySelectorAll('.pill[data-p]').forEach(b=>b.addEventListener('click'
 
 // Stockage sur l'appareil (IndexedDB) : montres, photos et réglages restent dans l'app, sans compte
 const etat=t=>{$('etat').textContent=t};
-let idb=null;
+let idb=null,expFile=null;
 const req=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
 function ouvrirDB(){return new Promise((ok,ko)=>{const r=indexedDB.open('ventes-montres',1);
  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('montres'))d.createObjectStore('montres',{keyPath:'id'});if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos');if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv')};
- r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko(new Error('base bloquée'))})}
-function ecrire(name,fn){return new Promise((ok,ko)=>{const t=idb.transaction(name,'readwrite');fn(t.objectStore(name));t.oncomplete=()=>ok();t.onerror=t.onabort=()=>ko(t.error)})}
-const put=(name,val,key)=>ecrire(name,s=>key===undefined?s.put(val):s.put(val,key));
-const del=(name,key)=>ecrire(name,s=>s.delete(key));
-const lireTout=name=>req(idb.transaction(name,'readonly').objectStore(name).getAll());
-const lireKV=k=>req(idb.transaction('kv','readonly').objectStore('kv').get(k));
+ r.onsuccess=()=>{const d=r.result;d.onclose=()=>{if(idb===d)idb=null};ok(d)};r.onerror=()=>ko(r.error);r.onblocked=()=>ko(new Error('base bloquée'))})}
+// iOS coupe parfois la base quand l'app passe en arrière-plan : on la rouvre et on réessaie une fois
+async function tx(noms,sens,fn){for(let essai=0;;essai++){try{if(!idb)idb=await ouvrirDB();
+  return await new Promise((ok,ko)=>{const t=idb.transaction(noms,sens);let val;const minut=setTimeout(()=>{ko(new Error('délai dépassé'));try{t.abort()}catch(e){}},10000);
+   t.oncomplete=()=>{clearTimeout(minut);ok(val)};t.onerror=t.onabort=()=>{clearTimeout(minut);ko(t.error||new Error('annulé'))};
+   Promise.resolve(fn(t)).then(v=>{val=v},()=>{})})}
+ catch(e){if(essai)throw e;const d=idb;idb=null;try{d&&d.close()}catch(_){}}}}
+const put=(name,val,key)=>tx(name,'readwrite',t=>{key===undefined?t.objectStore(name).put(val):t.objectStore(name).put(val,key)});
+const lireTout=name=>tx(name,'readonly',t=>req(t.objectStore(name).getAll()));
+const lireKV=k=>tx('kv','readonly',t=>req(t.objectStore('kv').get(k)));
+const lirePhotos=()=>tx('photos','readonly',t=>{const s=t.objectStore('photos');return Promise.all([req(s.getAllKeys()),req(s.getAll())])});
 const nouvelId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const perime=()=>{expFile=null;$('exp').textContent='Exporter une sauvegarde'};
 const versMontre=r=>({...clean(r),id:String(r.id),created:num(r.created)});
 async function charger(){
  montres=(await lireTout('montres')).map(versMontre).sort((a,b)=>a.created-b.created);
  const r=await lireKV('reglages');if(r)reg={taux:num(r.taux),pub:num(r.pub),liv:num(r.liv),envoi:num(r.envoi)};
- const s=idb.transaction('photos','readonly').objectStore('photos');const[keys,vals]=await Promise.all([req(s.getAllKeys()),req(s.getAll())]);
+ const[keys,vals]=await lirePhotos();
  keys.forEach((k,i)=>{if(vals[i] instanceof Blob&&!photoUrls[k])photoUrls[k]=URL.createObjectURL(vals[i])});
- mode='local';fillReg();render();majSauvegarde();
- etat(montres.length?'':'Ajoutez votre première montre avec le bouton « Montre ».')}
+ mode='local';fillReg();render();majSauvegarde()}
 async function majSauvegarde(){let d=null;try{d=await lireKV('derniereSauvegarde')}catch(e){}
  $('compte').textContent='Vos montres et photos sont enregistrées dans l\'app, sur cet appareil. '+(d?'Dernière sauvegarde : '+fmtJ(new Date(d))+'.':'Aucune sauvegarde exportée pour l\'instant.')}
 
 // Sauvegarde complète (avec photos)
 const blobEnTexte=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ko(f.error);f.readAsDataURL(b)});
+async function envoyer(f){
+ if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}
 $('exp').addEventListener('click',async()=>{if(mode!=='local')return;const b=$('exp');b.disabled=true;
- try{const s=idb.transaction('photos','readonly').objectStore('photos');const[keys,vals]=await Promise.all([req(s.getAllKeys()),req(s.getAll())]);const photos={};
-  for(let i=0;i<keys.length;i++)if(vals[i] instanceof Blob)photos[keys[i]]=await blobEnTexte(vals[i]);
-  const data={app:'ventes-de-montres',version:2,exporte:new Date().toISOString(),reglages:reg,montres:montres.map(m=>({...m,photoData:m.photo&&photos[m.photo]||null}))};
-  const nom=`montres-${localDT(now()).slice(0,10)}.json`,fichier=new File([JSON.stringify(data)],nom,{type:'application/json'});
-  if(navigator.canShare&&navigator.canShare({files:[fichier]})){try{await navigator.share({files:[fichier],title:'Sauvegarde montres'})}catch(e){if(e&&e.name==='AbortError')return;throw e}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(fichier);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-  await put('kv',Date.now(),'derniereSauvegarde');majSauvegarde();toast('Sauvegarde prête ('+montres.length+' montres, photos comprises).')}
- catch(e){toast('Export impossible, réessayez.')}finally{b.disabled=false}});
+ try{if(!expFile){const[keys,vals]=await lirePhotos(),photos={};
+   for(let i=0;i<keys.length;i++)if(vals[i] instanceof Blob)photos[keys[i]]=await blobEnTexte(vals[i]);
+   const data={app:'ventes-de-montres',version:2,exporte:new Date().toISOString(),reglages:reg,montres:montres.map(m=>({...m,photoData:m.photo&&photos[m.photo]||null}))};
+   expFile=new File([JSON.stringify(data)],`montres-${localDT(now()).slice(0,10)}.json`,{type:'application/json'})}
+  await envoyer(expFile);expFile=null;b.textContent='Exporter une sauvegarde';
+  await put('kv',Date.now(),'derniereSauvegarde');majSauvegarde();toast(`Sauvegarde prête (${montres.length} montre${montres.length>1?'s':''}, photos comprises).`)}
+ catch(e){if(e&&e.name==='NotAllowedError'&&expFile){b.textContent='Envoyer la sauvegarde';toast('Fichier prêt : touchez « Envoyer la sauvegarde ».')}
+  else{expFile=null;b.textContent='Exporter une sauvegarde';if(!e||e.name!=='AbortError')toast('Export impossible, réessayez.')}}finally{b.disabled=false}});
 $('imp').addEventListener('click',()=>{$('imp-file').value='';$('imp-file').click()});
 $('imp-file').addEventListener('change',async()=>{const f=$('imp-file').files[0];if(!f||mode!=='local')return;
  try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.montres||[];if(!arr.length){toast('Aucune montre dans ce fichier.');return}
-  let n=0;for(const x of arr){const id=String(x.id||nouvelId('m'));const rec={...clean(x),id,created:num(x.created)||Date.now()+n};
-   if(typeof x.photoData==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,/.test(x.photoData)){const pid=rec.photo||nouvelId('p');await put('photos',await (await fetch(x.photoData)).blob(),pid);rec.photo=pid}else rec.photo=null;
-   await put('montres',rec);n++}
-  if(j.reglages&&typeof j.reglages==='object'){reg={taux:num(j.reglages.taux??reg.taux),pub:num(j.reglages.pub??reg.pub),liv:num(j.reglages.liv??reg.liv),envoi:num(j.reglages.envoi??reg.envoi)};await put('kv',{...reg},'reglages')}
+  // Tout est préparé d'abord, puis écrit en une fois : un fichier abîmé ne change rien
+  const recs=[],phs=[];let n=0;
+  for(const x of arr){if(!x||typeof x!=='object')throw new Error('format');const id=String(x.id||nouvelId('m')),deja=montres.find(m=>m.id===id),rec={...clean(x),id,created:num(x.created)||Date.now()+n};
+   if(typeof x.photoData==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,/.test(x.photoData)){rec.photo=rec.photo||nouvelId('p');phs.push([await (await fetch(x.photoData)).blob(),rec.photo])}else rec.photo=deja?deja.photo:null;
+   recs.push(rec);n++}
+  const rg=j.reglages&&typeof j.reglages==='object'?{taux:num(j.reglages.taux??reg.taux),pub:num(j.reglages.pub??reg.pub),liv:num(j.reglages.liv??reg.liv),envoi:num(j.reglages.envoi??reg.envoi)}:null;
+  await tx(['montres','photos','kv'],'readwrite',t=>{phs.forEach(([b,k])=>t.objectStore('photos').put(b,k));recs.forEach(x=>t.objectStore('montres').put(x));if(rg)t.objectStore('kv').put(rg,'reglages')});
+  phs.forEach(([,k])=>oublierPhoto(k));
   await charger();toast(n+' montre'+(n>1?'s restaurées.':' restaurée.'))}catch(e){toast('Import impossible : ce fichier n\'est pas une sauvegarde valide.')}});
 
 // Démarrage
 (async()=>{
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
- try{if(!window.indexedDB)throw new Error('indisponible');idb=await ouvrirDB();await charger();try{await navigator.storage?.persist?.()}catch(e){}}
+ try{if(!window.indexedDB)throw new Error('indisponible');await charger();navigator.storage?.persist?.()?.catch(()=>{})}
  catch(e){mode='off';$('add').disabled=true;etat('Stockage indisponible (navigation privée ?) : rien ne peut être enregistré ici.')}
  document.body.classList.remove('boot');
  const sp=$('splash');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},Math.max(0,500-performance.now()));
